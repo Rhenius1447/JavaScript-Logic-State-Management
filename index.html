@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Premium Task Manager | Accessible To-Do App</title>
+  <meta name="description" content="Manage your tasks efficiently using this highly accessible, keyboard-navigable To-Do List application. Complete with CRUD support and local storage synchronization.">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230f172a' stroke='%2338bdf8' stroke-width='8'/><path d='M30,50 L45,65 L70,35' fill='none' stroke='%2338bdf8' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Screen Reader Announcements (A11y Helper) -->
+  <div id="todo-announcer" class="sr-only" aria-live="polite"></div>
+
+  <!-- Main App Widget -->
+  <main class="todo-container" id="todo-app">
+    
+    <!-- Title & Stats -->
+    <header class="todo-header">
+      <h1>Task Manager</h1>
+      <p id="todo-stats" class="todo-stats" aria-live="polite">Loading tasks...</p>
+    </header>
+
+    <!-- Create Form -->
+    <form id="todo-form" class="todo-form" novalidate>
+      <div class="form-group">
+        <label for="todo-input" class="sr-only">Add a new task</label>
+        <input 
+          type="text" 
+          id="todo-input" 
+          class="todo-input" 
+          placeholder="What needs to be done?" 
+          required 
+          autocomplete="off" 
+          aria-describedby="input-error">
+        <!-- Input validation error alert -->
+        <span class="validation-message" id="input-error" role="alert">
+          <span aria-hidden="true">⚠️</span> Task name cannot be empty.
+        </span>
+      </div>
+      <button type="submit" class="btn-add" aria-label="Add Task">
+        Add <span aria-hidden="true">+</span>
+      </button>
+    </form>
+
+    <!-- Filters Section -->
+    <section aria-label="Task Filters">
+      <div class="todo-filters" role="tablist">
+        <button id="filter-all" class="filter-btn active" role="tab" aria-selected="true" aria-controls="todo-list" data-filter="all">All</button>
+        <button id="filter-active" class="filter-btn" role="tab" aria-selected="false" aria-controls="todo-list" data-filter="active">Active</button>
+        <button id="filter-completed" class="filter-btn" role="tab" aria-selected="false" aria-controls="todo-list" data-filter="completed">Completed</button>
+      </div>
+    </section>
+
+    <!-- Tasks List -->
+    <section aria-label="Tasks List Container">
+      <ul id="todo-list" class="todo-list" role="list">
+        <!-- Rendered dynamically -->
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
